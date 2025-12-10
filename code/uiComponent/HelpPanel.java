@@ -1,0 +1,64 @@
+package code.uiComponent;
+
+public class HelpPanel implements UIComponent {
+
+    private int type;
+    private boolean visible = true;
+
+    public HelpPanel(int type) {
+        this.type = type;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    @Override
+    public final void render() {
+        if (!visible) return;
+        renderContent();
+    }
+
+    public void renderContent() {
+        switch (type) {
+            case 1:
+                renderGomoku();
+                break;
+            case 2:
+                renderGo();
+                break;
+            default:
+                renderGomoku();
+        }
+    }
+
+    private void renderGo() {
+        System.out.println("=== Go Commands ===");
+        System.out.println("move x y     -> place a stone at 0-based (x, y)");
+        System.out.println("pass         -> skip a turn (two passes end the game)");
+        System.out.println("undo         -> undo last move");
+        System.out.println("resign       -> resign the game");
+        System.out.println("save <file>  -> save current game");
+        System.out.println("load <file>  -> load a saved game");
+        System.out.println("restart      -> restart current game");
+        System.out.println("show/hide    -> toggle this help");
+        System.out.println("exit         -> quit");
+    }
+
+    private void renderGomoku() {
+        System.out.println("=== Gomoku Commands ===");
+        System.out.println("move x y     -> place a stone at 0-based (x, y)");
+        System.out.println("undo         -> undo last move");
+        System.out.println("resign       -> resign the game");
+        System.out.println("save <file>  -> save current game");
+        System.out.println("load <file>  -> load a saved game");
+        System.out.println("restart      -> restart current game");
+        System.out.println("show/hide    -> toggle this help");
+        System.out.println("exit         -> quit");
+    }
+
+}
