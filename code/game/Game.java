@@ -9,6 +9,7 @@ public abstract class Game {
     Player[] players;
     int currentPlayerIndex = 0;
     int turns = 0;
+    Move[] moveHistory;
 
     public Game(Board board, Player[] players) {
         this.board = board;
@@ -17,6 +18,7 @@ public abstract class Game {
 
     public Player getCurrentPlayer() { return players[currentPlayerIndex]; }
     public int getTurns() { return turns; }
+    public Move[] getMoveHistory() { return moveHistory; }
 
     // 抽象方法：子类已实现，显式声明便于 Command 调用
     public abstract boolean makeMove(Player player, int x, int y);
@@ -32,7 +34,7 @@ public abstract class Game {
                 snap[x][y] = (Stone) board.getCell(x, y).getChess();
             }
         }
-        return new GameMomento(snap, currentPlayerIndex, turns);
+        return new GameMomento(snap, currentPlayerIndex, turns, moveHistory);
     }
 
     /** 从备忘录恢复局面。 */
@@ -46,6 +48,7 @@ public abstract class Game {
         }
         this.currentPlayerIndex = m.getCurrentPlayerIndex();
         this.turns = m.getTurns();
+        this.moveHistory = m.getMoveHistory();
     }
 
     public Board getBoard() { return board; }

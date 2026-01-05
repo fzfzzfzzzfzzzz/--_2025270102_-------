@@ -12,6 +12,7 @@ public class ReversiGame extends Game {
     public ReversiGame(Board board, Player[] players) {
         super(board, players);
         this.rule = new ReversiRule();
+        this.moveHistory = new Move[board.getSize() * board.getSize()];
         initBoard(board);
     }
 
@@ -30,6 +31,7 @@ public class ReversiGame extends Game {
             return false;
         }
         turns++;
+        moveHistory[turns - 1] = new Move(player, x, y);
         evaluateEnd();
         return true;
     }

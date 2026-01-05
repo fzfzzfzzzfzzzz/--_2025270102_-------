@@ -2,6 +2,8 @@ package code.game;
 import code.board.Board;
 import code.uiComponent.ConsoleScreen;
 import code.uiComponent.ConsoleScreenFactory;
+import code.user.AccountManager;
+import code.user.UserAccount;
 import java.util.Scanner;
 
 public class GameContext {
@@ -11,6 +13,9 @@ public class GameContext {
     private GameHistory history;
     private ConsoleScreen screen;
     private boolean gameOver = false;
+    private AccountManager accountManager;
+    private UserAccount[] accounts = new UserAccount[2];
+    private int[] aiLevels = new int[] {0, 0};
 
     private final int gameChoice;
     private final int boardSize;
@@ -33,6 +38,7 @@ public class GameContext {
     public Board getBoard() { return board; }
     public GameHistory getHistory() { return history; }
     public ConsoleScreen getScreen() { return screen; }
+    public void setScreen(ConsoleScreen screen) { this.screen = screen; }
     public Scanner getIn() { return in; }
     public int getGameChoice() { return gameChoice; }
     public int getBoardSize() { return boardSize; }
@@ -46,8 +52,15 @@ public class GameContext {
         this.players = newGame.getPlayers();
         this.board = newGame.getBoard();
         this.history = new GameHistory();
-        this.screen = ConsoleScreenFactory.create(newGame, gameChoice);
+        this.screen = ConsoleScreenFactory.create(this, gameChoice);
         this.gameOver = false;
         screen.render();
     }
+
+    public void setAccountManager(AccountManager manager) { this.accountManager = manager; }
+    public AccountManager getAccountManager() { return accountManager; }
+    public void setAccounts(UserAccount black, UserAccount white) { this.accounts[0] = black; this.accounts[1] = white; }
+    public UserAccount[] getAccounts() { return accounts; }
+    public void setAiLevel(int sideIndex, int level) { this.aiLevels[sideIndex] = level; }
+    public int[] getAiLevels() { return aiLevels; }
 }

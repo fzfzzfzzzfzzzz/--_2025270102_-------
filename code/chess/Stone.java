@@ -2,8 +2,8 @@ package code.chess;
 
 public enum Stone implements Chess {
 
-    BLACK("Black Stone", "Black", "●"),
-    WHITE("White Stone", "White", "○"),
+    BLACK("Black Stone", "Black", "○"),
+    WHITE("White Stone", "White", "●"),
     EMPTY("Empty", "None", "+");
 
     private final String name;

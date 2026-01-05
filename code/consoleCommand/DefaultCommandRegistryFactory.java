@@ -13,7 +13,9 @@ public class DefaultCommandRegistryFactory {
         registry.register(new UndoConsoleCommand());
         registry.register(new PassConsoleCommand());
         registry.register(new SaveConsoleCommand());
+        registry.register(new SaveReplayConsoleCommand());
         registry.register(new LoadConsoleCommand());
+        registry.register(new ReviewConsoleCommand());
         registry.register(new ResignConsoleCommand());
         registry.register(new RestartConsoleCommand());
         registry.register(new ExitConsoleCommand());

@@ -11,6 +11,7 @@ public class GomokuGame extends Game {
     public GomokuGame(Board board, Player[] players) {
         super(board, players);
         this.rule = new GomokuRule();
+        this.moveHistory = new Move[board.getSize() * board.getSize()];
     }
 
     public Rule getRule() {
@@ -22,6 +23,7 @@ public class GomokuGame extends Game {
         if (validMove) {
             board.placeChess(x, y, player.getChess());
             turns++;
+            moveHistory[turns - 1] = new Move(player, x, y);
         } else {
             System.out.println("Invalid move by " + player.getName() + " at (" + x + ", " + y + ")");
         }

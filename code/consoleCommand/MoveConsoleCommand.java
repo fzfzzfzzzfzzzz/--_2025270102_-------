@@ -47,12 +47,22 @@ public class MoveConsoleCommand implements ConsoleCommand {
 
             if (mc.isWin()) {
                 System.out.println(game.getCurrentPlayer().getName() + " wins!");
+                // 更新战绩
+                if (ctx.getAccountManager() != null) {
+                    int winnerIndex = (game.getCurrentPlayer() == ctx.getPlayers()[0]) ? 0 : 1;
+                    ctx.getAccountManager().recordMatch(
+                            ctx.getAccounts()[0], ctx.getAccounts()[1], winnerIndex);
+                }
                 ctx.setGameOver(true);
                 return;
             }
 
             if (game instanceof GomokuGame && board.isFull()) {
                 System.out.println("Draw: board is full.");
+                if (ctx.getAccountManager() != null) {
+                    ctx.getAccountManager().recordMatch(
+                            ctx.getAccounts()[0], ctx.getAccounts()[1], null);
+                }
                 ctx.setGameOver(true);
                 return;
             }

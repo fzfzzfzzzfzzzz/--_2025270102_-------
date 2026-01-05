@@ -1,14 +1,14 @@
 package code.uiComponent;
 
-import code.game.Game;
+import code.game.GameContext;
 public final class ConsoleScreenFactory {
 
 	private ConsoleScreenFactory() {}
 
-	public static ConsoleScreen create(Game game, int gameType) {
-		if (game == null) throw new IllegalArgumentException("game cannot be null");
-		BoardView boardView = new BoardView(game);
-		StatusBar statusBar = new StatusBar(game);
+	public static ConsoleScreen create(GameContext ctx, int gameType) {
+		if (ctx == null) throw new IllegalArgumentException("ctx cannot be null");
+		BoardView boardView = new BoardView(ctx.getGame());
+		StatusBar statusBar = new StatusBar(ctx);
 		HelpPanel helpPanel = new HelpPanel(gameType);
 		return new ConsoleScreen(boardView, statusBar, helpPanel);
 	}

@@ -3,9 +3,6 @@ package code.game;
 import code.board.Board;
 import code.rule.GoRule;
 import code.rule.GoRule.GoException;
-import code.rule.GoRule.Score;
-
-import java.util.Scanner;
 
 public class GoGame extends Game {
 
@@ -15,6 +12,7 @@ public class GoGame extends Game {
     public GoGame(Board board, Player[] players) {
         super(board, players);
         this.rule = new GoRule(board);
+        this.moveHistory = new Move[board.getSize() * board.getSize()];
     }
 
     public GoRule getRule() {
@@ -22,14 +20,14 @@ public class GoGame extends Game {
     }
 
     /**
-     * @param x 输入坐标（建议：用户输入 1-based，这里减 1 转成 0-based）
+     * @param x 输入坐标
      * @param y 同上
      */
     public boolean makeMove(Player player, int x, int y) {
-        // 这里假设已经把 1-based -> 0-based 转好了
         try {
             rule.playMove(x, y, player, board);
             turns++;
+            moveHistory[turns - 1] = new Move(player, x, y);
             return true;
         } catch (GoException e) {
             System.out.println("Invalid move by " + player.getName() +
