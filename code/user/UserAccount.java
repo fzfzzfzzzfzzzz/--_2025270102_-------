@@ -5,7 +5,7 @@ public class UserAccount implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String username;
-    private String password; // 简化处理：明文存储。真实项目请使用哈希。
+    private String password;
     private int matches;
     private int wins;
 

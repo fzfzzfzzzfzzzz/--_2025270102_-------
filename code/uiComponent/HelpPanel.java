@@ -46,8 +46,11 @@ public class HelpPanel implements UIComponent {
         System.out.println("resign       -> resign the game");
         System.out.println("save <file>  -> save current game");
         System.out.println("load <file>  -> load a saved game");
+        System.out.println("savereplay <file> -> save replay with account info");
+        System.out.println("review <file> -> enter replay mode; use 'next'/'exit'");
         System.out.println("restart      -> restart current game");
         System.out.println("show/hide    -> toggle this help");
+        System.out.println("AI note      -> choose 'ai' at start (1=random, 2=greedy)");
         System.out.println("exit         -> quit");
     }
 
@@ -59,8 +62,11 @@ public class HelpPanel implements UIComponent {
         System.out.println("resign       -> resign the game");
         System.out.println("save <file>  -> save current game");
         System.out.println("load <file>  -> load a saved game");
+        System.out.println("savereplay <file> -> save replay with account info");
+        System.out.println("review <file> -> enter replay mode; use 'next'/'exit'");
         System.out.println("restart      -> restart current game");
         System.out.println("show/hide    -> toggle this help");
+        System.out.println("AI note      -> choose 'ai' at start (1=random)");
         System.out.println("exit         -> quit");
     }
 
@@ -71,8 +77,11 @@ public class HelpPanel implements UIComponent {
         System.out.println("resign       -> resign the game");
         System.out.println("save <file>  -> save current game");
         System.out.println("load <file>  -> load a saved game");
+        System.out.println("savereplay <file> -> save replay with account info");
+        System.out.println("review <file> -> enter replay mode; use 'next'/'exit'");
         System.out.println("restart      -> restart current game");
         System.out.println("show/hide    -> toggle this help");
+        System.out.println("AI note      -> choose 'ai' at start (1=random, 2=heuristic)");
         System.out.println("exit         -> quit");
     }
 

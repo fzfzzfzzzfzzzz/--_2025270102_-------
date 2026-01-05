@@ -85,7 +85,6 @@ public class GameSession {
 
         int[] move = strat.chooseMove(game);
         if (move == null) {
-            // 无合法步：Reversi 传递回合；Gomoku 无步基本意味着满盘
             if (game instanceof code.game.ReversiGame) {
                 System.out.println(game.getCurrentPlayer().getName() + " has no valid moves and must pass.");
                 game.switchPlayer();
