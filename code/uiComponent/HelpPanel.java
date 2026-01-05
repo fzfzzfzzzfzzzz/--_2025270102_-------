@@ -31,9 +31,24 @@ public class HelpPanel implements UIComponent {
             case 2:
                 renderGo();
                 break;
+            case 3:
+                renderReversi();
+                break;
             default:
                 renderGomoku();
         }
+    }
+
+    private void renderReversi() {
+        System.out.println("=== Reversi Commands ===");
+        System.out.println("move x y     -> place a disc at 0-based (x, y)");
+        System.out.println("undo         -> undo last move");
+        System.out.println("resign       -> resign the game");
+        System.out.println("save <file>  -> save current game");
+        System.out.println("load <file>  -> load a saved game");
+        System.out.println("restart      -> restart current game");
+        System.out.println("show/hide    -> toggle this help");
+        System.out.println("exit         -> quit");
     }
 
     private void renderGo() {

@@ -7,7 +7,6 @@ public class GameMomento implements Serializable {
     private final Stone[][] boardSnapshot;
     private final int currentPlayerIndex;
     private final int turns;
-
     public GameMomento(Stone[][] boardSnapshot, int currentPlayerIndex, int turns) {
         this.boardSnapshot = boardSnapshot;
         this.currentPlayerIndex = currentPlayerIndex;

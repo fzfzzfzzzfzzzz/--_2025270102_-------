@@ -12,6 +12,8 @@ public class GameFactory {
                 return createGomoku(boardSize);
             case 2:
                 return createGo(boardSize);
+            case 3:
+                return createReversi(boardSize);
             default:
                 throw new IllegalArgumentException("未知游戏类型: " + type);
         }
@@ -27,6 +29,12 @@ public class GameFactory {
         Board board = new Board(boardSize);
         Player[] players = createDefaultPlayers();
         return new GoGame(board, players);
+    }
+
+    private static Game createReversi(int boardSize) {
+        Board board = new Board(boardSize);
+        Player[] players = createDefaultPlayers();
+        return new ReversiGame(board, players);
     }
 
     private static Player[] createDefaultPlayers() {

@@ -48,8 +48,6 @@ public abstract class Game {
         this.turns = m.getTurns();
     }
 
-    public abstract void startGame();
-
     public Board getBoard() { return board; }
 
     public Rule getRule() { return rule; }

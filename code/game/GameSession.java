@@ -18,8 +18,8 @@ public class GameSession {
     public boolean run() {
         Game game = ctx.getGame();
         System.out.println("Game started: " +
-                (ctx.getGameChoice() == 1 ? "Gomoku" : "Go") +
-                " on " + ctx.getBoardSize() + "x" + ctx.getBoardSize());
+            gameName(ctx.getGameChoice()) +
+            " on " + ctx.getBoardSize() + "x" + ctx.getBoardSize());
 
         ctx.getScreen().render();
 
@@ -47,6 +47,15 @@ public class GameSession {
         }
 
         return exitRequested;
+    }
+
+    private String gameName(int type) {
+        switch (type) {
+            case 1: return "Gomoku";
+            case 2: return "Go";
+            case 3: return "Reversi";
+            default: return "Unknown";
+        }
     }
 
     public void requestExit() {

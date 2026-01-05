@@ -21,13 +21,11 @@ public class MoveCommand implements Command {
 
     @Override
     public void execute() {
-        history.push(game);
-        boolean ok = game.makeMove(player, x, y);
-        if (!ok) {
-            history.undo(game);
+        if (!game.makeMove(player, x, y)) {
             success = false;
             return;
         }
+        history.push(game);
         success = true;
         win = game.checkWin(player);
     }
